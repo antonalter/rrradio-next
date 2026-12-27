@@ -1,0 +1,7 @@
+{
+  "name": "@rrradio/player-ui",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.js",
+  "description": "L1 player chrome: transport, queue, constellation map. Idle-hide."
+}

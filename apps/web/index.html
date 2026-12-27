@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rrradio-next · L1 shell</title>
+  <link rel="stylesheet" href="../../packages/design/tokens.css" />
+  <link rel="stylesheet" href="../../packages/player-ui/player-ui.css" />
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--rr-bg);
+      color: var(--rr-ink);
+    }
+    #app {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    .yt-host {
+      width: min(360px, 90vw);
+      aspect-ratio: 1;
+      min-width: 200px;
+      min-height: 200px;
+      border: 1px solid var(--rr-line);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--rr-font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      margin-bottom: 2rem;
+    }
+    header {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      font-family: var(--rr-font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body data-theme="project">
+  <header>rrradio-next · L1</header>
+  <div id="app">
+    <div class="yt-host" id="yt">YouTube host ≥ 200×200<br/>(shell provides the iframe)</div>
+    <div id="player-root"></div>
+  </div>
+  <script type="module">
+    import { createPlayer, createMe, createAir } from '../../packages/core/src/index.js';
+    import { mountPlayerUI } from '../../packages/player-ui/src/index.js';
+
+    const player = createPlayer({
+      onChange() {
+        ui?.update();
+      },
+    });
+    const me = createMe();
+    const air = createAir();
+
+    player.setTrack({
+      id: 'demo',
+      title: 'One air for everybody',
+      artist: air.at().station + ' · ' + air.at().place,
+    });
+
+    const ui = mountPlayerUI(document.getElementById('player-root'), {
+      player,
+      me,
+      onAction(act) {
+        console.log('action', act, me.snapshot());
+      },
+    });
+  </script>
+</body>
+</html>

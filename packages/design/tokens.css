@@ -1,0 +1,34 @@
+/* rrradio design tokens — black project theme by default */
+
+:root {
+  --rr-bg: #060607;
+  --rr-ink: #efebe2;
+  --rr-ink-dim: color-mix(in srgb, var(--rr-ink) 55%, transparent);
+  --rr-line: color-mix(in srgb, var(--rr-ink) 18%, transparent);
+  --rr-accent: hsl(40 45% 66%); /* default station; override per station */
+
+  --rr-font-display: "Roboto Flex", system-ui, sans-serif;
+  --rr-font-body: "Geologica", system-ui, sans-serif;
+  --rr-font-mono: "Martian Mono", ui-monospace, monospace;
+
+  --rr-idle-ms: 2200ms;
+  --rr-portal-ms: 900ms;
+}
+
+[data-theme="player"] {
+  --rr-bg: #1f2c8f;
+  --rr-ink: #f5ead7;
+  --rr-accent: #f08840;
+}
+
+[data-theme="paper"] {
+  --rr-bg: #efebe2;
+  --rr-ink: #12110f;
+  --rr-line: color-mix(in srgb, var(--rr-ink) 14%, transparent);
+}
+
+[data-theme="night"] {
+  --rr-bg: #162248;
+  --rr-ink: #f5ead7;
+  --rr-accent: #f08840;
+}
